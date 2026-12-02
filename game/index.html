@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linkletter — chain words against the clock</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Linkletter word game">
+  <!-- How-to-play / title screen -->
+  <section id="screen-howto" class="screen">
+    <p class="kicker">A WORD GAME WITH ONE RULE THAT CHANGES EVERYTHING</p>
+    <h1>LINK<span class="gold">LETTER</span></h1>
+    <p class="tagline">Every word you forge must start with the last letter of the word before it.</p>
+    <ol class="rules">
+      <li><b>Click tiles</b> (or type) to build a word in the forge, then press <b>Enter</b> or <b>FORGE</b>.</li>
+      <li>The word must be a <b>real word</b> of 3 letters or more, <b>each word only once</b> — and it must <b>start with the last letter</b> of your previous word. Your first word can start anywhere.</li>
+      <li>Forged letters burn away and fresh tiles drop in — and the fresh tiles <b>always include the letter your chain needs</b>, so you are never stranded. A <b class="gold-text">golden tile</b> doubles the word's score.</li>
+      <li>Every forged word earns <b>+3 seconds</b>. The clock starts at <b>90 seconds</b> — chain fast, chain long.</li>
+    </ol>
+    <div class="twist-box">
+      <b>The twist:</b> you are never choosing a word — you are choosing a word that <i>hands you its last letter</i>.
+      A great word ends on a friendly letter (E, S, T, R). A greedy word ends on Q, J or Z… and strands you.
+    </div>
+    <p class="controls">Controls — mouse: click tiles · keyboard: type letters, <b>Backspace</b> undo, <b>Enter</b> forge, <b>Esc</b> clear</p>
+    <button id="btn-start" class="big-btn">▶&nbsp; START FORGING</button>
+    <p class="foot">No install · no network · one 90-second round · your best chain is the score that matters</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">90</span></div>
+      <div class="hud-box"><span class="hud-label">CHAIN</span><span id="hud-chain" class="hud-value">×1</span></div>
+      <div class="hud-box"><span class="hud-label">BEST</span><span id="hud-best" class="hud-value">0</span></div>
+    </header>
+    <div id="timebar"><div id="timebar-fill"></div></div>
+
+    <div id="need-line" class="need-line">First word: any word, any letter. Go!</div>
+
+    <div id="forge" class="forge" aria-label="Word you are building">
+      <span id="forge-word" class="forge-word"></span><span id="forge-hint" class="forge-hint">click tiles or type…</span>
+    </div>
+    <div id="feedback" class="feedback" role="status">Forge your first word.</div>
+
+    <div id="rack" class="rack" aria-label="Letter tiles"></div>
+
+    <div class="actions">
+      <button id="btn-forge" class="big-btn small">FORGE ⏎</button>
+      <button id="btn-clear" class="ghost-btn">Clear (Esc)</button>
+      <button id="btn-shuffle" class="ghost-btn">Shuffle rack</button>
+    </div>
+
+    <aside class="chain-panel">
+      <h2>YOUR CHAIN <span id="chain-count" class="chain-count">0 words</span></h2>
+      <ol id="chain-list" class="chain-list"></ol>
+      <p id="chain-empty" class="chain-empty">No words yet — the chain starts with you.</p>
+    </aside>
+  </section>
+
+  <!-- End-of-round screen -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">TIME'S UP</p>
+    <h1 class="end-title">CHAIN COMPLETE</h1>
+    <div class="final-score"><span class="hud-label">FINAL SCORE</span><span id="end-score" class="end-score">0</span></div>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="end-words">0</span><span class="stat-label">words forged</span></div>
+      <div class="stat"><span class="stat-value" id="end-longest">—</span><span class="stat-label">longest word</span></div>
+      <div class="stat"><span class="stat-value" id="end-best-chain">0</span><span class="stat-label">best chain ×</span></div>
+      <div class="stat"><span class="stat-value" id="end-gold">0</span><span class="stat-label">golden words</span></div>
+    </div>
+    <h2>THE CHAIN YOU BUILT</h2>
+    <ol id="end-chain" class="chain-list end-chain"></ol>
+    <p id="end-verdict" class="verdict"></p>
+    <button id="btn-again" class="big-btn">↻&nbsp; PLAY AGAIN</button>
+    <p class="foot">Tip for next round: end words on E, S, T or R — they always hand you a next word.</p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
