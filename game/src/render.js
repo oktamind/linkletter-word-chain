@@ -6,6 +6,9 @@ import { currentWord, neededLetter, verdict, SCREEN_END, SCREEN_HOWTO, SCREEN_PL
 
 const $ = (id) => document.getElementById(id);
 
+/** How long the chain list was at the last paint, for the fresh-item slide-in. */
+let lastChainLength = 0;
+
 function showScreen(name) {
   $('screen-howto').classList.toggle('hidden', name !== SCREEN_HOWTO);
   $('screen-play').classList.toggle('hidden', name !== SCREEN_PLAY);
@@ -82,8 +85,12 @@ export function render(state) {
 
 function renderChainList(list, chain) {
   list.innerHTML = '';
+  // Only the newest link slides in: the rest of the chain stays put.
+  const fresh = chain.length > lastChainLength;
+  lastChainLength = chain.length;
   chain.forEach((word, i) => {
     const li = document.createElement('li');
+    if (fresh && i === chain.length - 1) li.className = 'fresh';
     if (i === 0) {
       li.textContent = word.toUpperCase();
     } else {
@@ -114,6 +121,15 @@ export function shakeForge() {
   forge.classList.remove('shake');
   void forge.offsetWidth; // restart the animation
   forge.classList.add('shake');
+}
+
+/** Flash the forge bar green for a forged word, then let it fade. */
+export function flashForge() {
+  const forge = $('forge');
+  forge.classList.remove('forged');
+  void forge.offsetWidth; // restart the animation
+  forge.classList.add('forged');
+  window.setTimeout(() => forge.classList.remove('forged'), 450);
 }
 
 /** Announce a line to screen readers. */

@@ -3,20 +3,30 @@
 // Every handler reads the state through `getState`, because starting a round
 // replaces the state object and a stale copy would forge into the void.
 import { clearForge, forge, pickTile, shuffleRack, unpickLast } from './state.js';
-import { render, shakeForge, announce } from './render.js';
+import { render, shakeForge, flashForge, announce } from './render.js';
+import { buzzSound, chimeSound, clickSound } from './sound.js';
 
 /** Wire all input for live rounds. `getState` returns the current state. */
 export function bindInput(getState, hooks) {
   const onForge = () => {
     const state = getState();
     const result = forge(state);
-    if (!result.ok) shakeForge();
+    if (!result.ok) {
+      shakeForge();
+      buzzSound();
+    } else {
+      chimeSound();
+      flashForge();
+    }
     announce(result.message);
     render(state);
   };
   const onPick = (index) => {
     const state = getState();
-    if (pickTile(state, index)) render(state);
+    if (pickTile(state, index)) {
+      clickSound();
+      render(state);
+    }
   };
 
   document.getElementById('btn-forge').addEventListener('click', onForge);
